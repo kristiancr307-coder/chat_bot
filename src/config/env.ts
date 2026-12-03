@@ -24,6 +24,15 @@ const envSchema = z.object({
     .max(120000)
     .default(15000),
 
+  // Máximo de tokens que puede generar el modelo en cada respuesta.
+  // Muchos modelos gratuitos razonan antes de responder y gastan parte
+  // de este límite; súbelo si la respuesta llega vacía o cortada.
+  AI_MAX_TOKENS: z.coerce.number()
+    .int()
+    .min(1)
+    .max(8000)
+    .default(200),
+
   OPENROUTER_API_KEY: z.string().optional(),
 
   OPENROUTER_MODEL: z.string().optional()

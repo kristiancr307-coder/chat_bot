@@ -38,7 +38,8 @@ const completionSchema = z.object({
     z.object({
       message: z.object({
         content: z.string().nullish()
-      })
+      }),
+      finish_reason: z.string().nullish()
     })
   ).min(1),
 
@@ -283,7 +284,7 @@ export async function generateOpenRouterAnswer(
           }
         ],
 
-        max_tokens: 200,
+        max_tokens: config.AI_MAX_TOKENS,
         stream: false
       })
     },
@@ -305,15 +306,20 @@ export async function generateOpenRouterAnswer(
     );
   }
 
-  const answer =
-    parsed.data.choices[0]?.message.content?.trim();
+  const choice = parsed.data.choices[0];
+
+  const answer = choice?.message.content?.trim();
 
   if (!answer) {
+
+    const truncated = choice?.finish_reason === 'length';
 
     throw new ApiError(
       503,
       'EMPTY_MODEL_RESPONSE',
-      'El modelo no generó contenido de texto.'
+      truncated
+        ? 'El modelo agotó el límite de tokens antes de responder. Sube AI_MAX_TOKENS en el .env.'
+        : 'El modelo no generó contenido de texto.'
     );
   }
 

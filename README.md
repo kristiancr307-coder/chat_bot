@@ -55,6 +55,8 @@ Resultado esperado: `mode: mock`, `metricsSource: mock`, modelo `mock/educationa
 
 `OPENROUTER_MODEL` debe ser un ID concreto vigente del catálogo con sufijo `:free` (el router `openrouter/free` se rechaza con `FREE_MODEL_REQUIRED`). La API verificará tarifas antes de cada petición. Si el modelo deja de figurar como gratuito, responde `FREE_MODEL_UNAVAILABLE` en vez de pasar a pago; elegir otro con `npm run models:list`.
 
+`AI_MAX_TOKENS` (200 por defecto) limita el tamaño de cada respuesta. Muchos modelos gratuitos razonan antes de responder y gastan parte de ese límite: si la respuesta llega vacía (`EMPTY_MODEL_RESPONSE`) o cortada, súbelo en `.env` (por ejemplo `AI_MAX_TOKENS=1000`) y aumenta `REQUEST_TIMEOUT_MS` si el modelo tarda más.
+
 ## 4. Ollama local (opcional)
 
 Instalar Ollama siguiendo https://ollama.com/download y ejecutar:
