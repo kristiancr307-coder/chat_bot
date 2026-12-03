@@ -16,7 +16,7 @@ const app = createApp(config);
 
 app.listen(
   config.PORT,
-  '127.0.0.1',
+  config.HOST,
   () => {
 
     console.log('--------------------------------');
@@ -26,11 +26,11 @@ app.listen(
     console.log(`Modo: ${config.AI_EXECUTION_MODE}`);
 
     console.log(
-      `Servidor: http://127.0.0.1:${config.PORT}`
+      `Servidor: http://${config.HOST}:${config.PORT}`
     );
 
     console.log(
-      `Swagger UI: http://127.0.0.1:${config.PORT}/docs/`
+      `Swagger UI: http://${config.HOST}:${config.PORT}/docs/`
     );
 
     console.log('--------------------------------');

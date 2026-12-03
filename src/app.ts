@@ -109,6 +109,14 @@ export function createApp(
     swaggerUi.setup(openApiDocument as JsonObject)
   );
 
+  // Redirigir la raíz a la documentación interactiva
+
+  app.get('/', (_req, res) => {
+
+    res.redirect(302, '/docs/');
+
+  });
+
   // Manejar rutas que no existen
 
   app.use((_req, _res, next) => {

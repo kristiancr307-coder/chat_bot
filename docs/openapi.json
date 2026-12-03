@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:3000",
-      "description": "Servidor local del laboratorio"
+      "url": "/",
+      "description": "Servidor actual (mismo origen)"
     }
   ],
   "tags": [

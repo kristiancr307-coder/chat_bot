@@ -7,6 +7,12 @@ const envSchema = z.object({
     .max(65535)
     .default(3000),
 
+  // Interfaz de escucha. 127.0.0.1 solo acepta conexiones locales;
+  // usar 0.0.0.0 para exponer el servidor (por ejemplo, en un contenedor).
+  HOST: z.string()
+    .min(1)
+    .default('127.0.0.1'),
+
   AI_EXECUTION_MODE: z.enum([
     'mock',
     'openrouter'
